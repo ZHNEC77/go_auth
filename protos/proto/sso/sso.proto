@@ -2,10 +2,10 @@ syntax = "proto3";
 
 package auth;
 
-option go_package = "test.sso.v1;ssov1";
+option go_package = "protos/gen/go/sso;ssov1";
 
 service Auth {
-    rpc Register (RegisterRequest) returns (RegisterResposne);
+    rpc Register (RegisterRequest) returns (RegisterResponse);
     rpc Login (LoginRequest) returns (LoginResponse);
     rpc IsAdmin (IsAdminRequest) returns (IsAdminResponse);
 }
@@ -15,8 +15,8 @@ message RegisterRequest {
     string password = 2; // Password of the user to register.
 }
 
-message RegisterResposne {
-    int64 yser_id = 1; // User ID of the registered user.
+message RegisterResponse {
+    int64 user_id = 1; // User ID of the registered user.
 }
 
 message LoginRequest {
